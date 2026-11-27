@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Notes Day 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study notes, calm and neat
+   IDEA a school register page: blue ruled lines, red margin, DATE/DAY header, pen in three colours
+   PICTURE the notebook sheets themselves, stacked on a dark-blue notebook cover
+   COLOUR cover indigo, white paper, blue pen for notes, red pen for fixes, green pen for additions
+   TYPE Caveat for headings + Kalam for handwriting
+   LAYOUT one column of sheets on every width; nav row of sheet links on the cover */
+:root{color-scheme:light dark;--desk:light-dark(#283a6e,#0d1222);--paper:light-dark(#fffef9,#1b1f28);--rule:light-dark(#bdd5ee,#2b3950);--margin:light-dark(#ee9c9c,#7d3c3c);--ink:light-dark(#1c3c9c,#a9c4ff);--dark:light-dark(#141c38,#eef1f7);--red:light-dark(#c42121,#ff8f86);--green:light-dark(#18782f,#86d993);--pencil:light-dark(#555,#b9bdc6);--hl:light-dark(#fff27a,#5c5212);--l:34px}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--desk);color:#f3f5fb;font:17px/1.55 Kalam,"Comic Sans MS",cursive;overflow-x:clip}
+.top{max-width:900px;margin:0 auto;padding:36px 16px 8px}
+.top h1{font:700 clamp(40px,7vw,56px)/1.05 Caveat,cursive;margin:0 0 6px;letter-spacing:-.01em}
+.top p{margin:0 0 14px;color:#d6dcf0}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 16px;padding:0;list-style:none}
+.key li{display:flex;align-items:center;gap:8px}
+.key i{width:22px;height:4px;border-radius:2px;display:inline-block}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.scroll a{flex:none;color:#fff;text-decoration:none;border:1.5px solid #ffffff66;border-radius:999px;padding:8px 14px;min-height:44px;display:flex;align-items:center}
+.scroll a:hover,.scroll a:focus-visible{background:#ffffff1f;outline:none;border-color:#fff}
+main{max-width:900px;margin:0 auto;padding:12px 16px 56px;display:grid;gap:28px}
+.sheet{background-color:var(--paper);background-image:linear-gradient(90deg,transparent 56px,var(--margin) 56px 58px,transparent 58px),repeating-linear-gradient(transparent 0 29px,var(--rule) 29px 30px,transparent 30px var(--l));border-radius:3px;box-shadow:0 2px 0 #0003,0 10px 24px #0004;padding:0 24px var(--l) 74px;color:var(--ink);font:400 19px/var(--l) Kalam,cursive}
+.head{display:flex;justify-content:space-between;align-items:flex-end;height:calc(var(--l)*2);color:var(--pencil);font-size:15px;gap:12px}
+.head b{color:var(--ink);font-size:19px;font-weight:400;border-bottom:1.5px solid var(--pencil);padding:0 10px}
+.sheet h2{font:700 50px/calc(var(--l)*2) Caveat,cursive;color:var(--dark);margin:0}
+.sheet h3{font:700 36px/var(--l) Caveat,cursive;color:var(--dark);margin:var(--l) 0 0;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.sheet h4{font:700 19px/var(--l) Kalam,cursive;color:var(--dark);margin:0}
+.sheet p,.sheet ul{margin:0}
+.sheet ul{padding:0;list-style:none}
+.sheet li::before{content:"→ ";color:var(--dark)}
+.ticks li::before{content:""}
+.tick{color:var(--green);font-weight:700}
+mark{color:inherit;background:linear-gradient(transparent 48%,var(--hl) 48% 88%,transparent 88%);padding:0 2px}
+.fix{color:var(--red)}
+.add{color:var(--green)}
+.fix b,.add b{font-weight:700}
+s{text-decoration-color:var(--red);text-decoration-thickness:2px;color:var(--pencil)}
+.code{font:400 19px/var(--l) Kalam,cursive;color:var(--dark);margin:0;padding-left:14px;border-left:2px solid var(--pencil);white-space:pre-wrap;overflow-wrap:anywhere}
+.run{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:18px;padding-left:14px;border-left:2px solid var(--pencil);color:var(--dark)}
+.run span:nth-child(even){color:var(--pencil);font-weight:300}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cmp>div{padding:0 10px}
+.cmp>div:nth-child(odd){padding-left:0}
+.cmp>div:nth-child(even){border-left:2px solid var(--dark)}
+.th{color:var(--dark);font-weight:700}
+.idx{display:grid;grid-template-columns:max-content repeat(6,minmax(0,1fr));text-align:center;max-width:560px}
+.idx span:nth-child(7n+1){text-align:left;color:var(--pencil);padding-right:12px}
+.idx .lt{color:var(--dark);font-weight:700;font-size:22px}
+.idx .ng{color:var(--red)}
+.pg{text-align:right;color:var(--pencil);font-size:15px}
+@media(max-width:600px){
+.sheet{padding:0 12px var(--l) 42px;font-size:17px;background-image:linear-gradient(90deg,transparent 30px,var(--margin) 30px 32px,transparent 32px),repeating-linear-gradient(transparent 0 29px,var(--rule) 29px 30px,transparent 30px var(--l))}
+.code,.run{font-size:17px;padding-left:10px}
+.run{column-gap:10px}
+.sheet h2{font-size:42px}
+.sheet h3{font-size:31px}
+.idx .lt{font-size:19px}
+}
+@media print{
+body{background:#fff}
+.top .scroll,.key{display:none}
+.top{color:#000}
+.top p{color:#333}
+main{gap:0}
+.sheet{box-shadow:none;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>Python notes, day 1</h1>
+<p>Your five notebook pages, written out neatly in order, with mistakes fixed and a few gaps filled in.</p>
+<ul class="key">
+<li><i style="background:#8fb0ff"></i>Blue pen: your notes</li>
+<li><i style="background:#ff8f86"></i>Red pen: correction</li>
+<li><i style="background:#86d993"></i>Green pen: added</li>
+</ul>
+<nav class="scroll" aria-label="Sheets">
+<a href="#language">How Python runs</a>
+<a href="#variables">Variables &amp; data types</a>
+<a href="#strings">Strings</a>
+<a href="#conversion">Type conversion</a>
+<a href="#io">Input, output &amp; f-strings</a>
+</nav>
+</header>
+
+<main>
+
+<section class="sheet" id="language">
+<div class="head"><span>DATE: <b>28/11/26</b></span><span>DAY: <b>Saturday</b></span></div>
+<h2>Python</h2>
+<h3>Types of language</h3>
+<div class="cmp">
+<div class="th">Compiled language</div><div class="th">Interpreted language</div>
+<div>→ <s>Reads code line by line</s> <span class="fix">Reads the whole program at once</span></div><div>→ Reads code line by line</div>
+<div>→ Converts all the code into machine code (a separate file)</div><div>→ Converts one line at a time</div>
+<div>→ Executes all the code at the same time, after translating</div><div>→ Executes code line by line, stops at the first error</div>
+<div class="add">→ e.g. C, C++</div><div class="add">→ e.g. Python, JavaScript</div>
+</div>
+<p class="fix"><b>Fix:</b> your note had "line by line" in both columns. The real difference is that a compiler translates the whole program first, while an interpreter goes one line at a time.</p>
+<p>Python is an <mark>interpreted language</mark>. Execution is done by the <mark>Python Virtual Machine (PVM)</mark>.</p>
+<p class="add">+ Behind the scenes, Python first turns your code into bytecode, then the PVM runs that bytecode.</p>
+
+<h3>Setup</h3>
+<ul class="ticks">
+<li>Installation of Python <span class="tick">✓</span></li>
+<li>Installation of VS Code <span class="tick">✓</span></li>
+<li>Download extensions: Python, Code Runner <span class="tick">✓</span></li>
+</ul>
+
+<h3>Comments</h3>
+<p>Comments are lines that the Python interpreter <mark>ignores</mark>. They are notes for us, not for Python.</p>
+<h4>Single-line comment → use #</h4>
+<pre class="code"># this is a comment
+print("Hello")   # a comment after code</pre>
+<h4>Multi-line comment → use a doc-string (triple quotes)</h4>
+<pre class="code">"""
+Hello, this is a
+multi-line comment
+"""</pre>
+<p class="add">+ Strictly, """...""" is a string, not a true comment. Python only skips it because it isn't stored anywhere. That's why your note says "this is not a comment".</p>
+<p class="pg">page 1</p>
+</section>
+
+<section class="sheet" id="variables">
+<div class="head"><span>DATE: <b>28/11/26</b></span><span>DAY: <b>Saturday</b></span></div>
+<h2>Variables</h2>
+<p>Variables are used as <mark>storage</mark> to store things in Python, so we can use them later.</p>
+<pre class="code">name = "Sultan"
+score = 95</pre>
+
+<h3>Rules</h3>
+<ul>
+<li>Cannot <span class="fix">start</span> a variable name with a number → <span class="fix">1name ✗ &nbsp; name1 ✓</span></li>
+<li>Cannot use spaces → my name ✗ &nbsp; my_name ✓</li>
+<li>Cannot use special characters (@ $ - !) <span class="add">→ only underscore _ is allowed</span></li>
+<li class="add">Cannot use Python keywords → if, for, class, True</li>
+<li class="add">Names are case-sensitive → Name and name are two different variables</li>
+</ul>
+<p class="fix"><b>Fix:</b> numbers are allowed in a name, just not as the first character.</p>
+
+<h3>Naming conventions</h3>
+<ul>
+<li>camelCase → myName</li>
+<li>PascalCase → MyName <span class="add">(Python uses this for class names)</span></li>
+<li>snake_case → my_name <span class="add">(Python's standard style for variables)</span></li>
+</ul>
+<p>Variables store <mark>data types</mark>.</p>
+
+<h3>Data types</h3>
+<p>3 types to learn: <b>Numbers</b>, <b>String</b>, <b>Boolean</b></p>
+<h4>1. Numbers</h4>
+<ul>
+<li>Integer (int) → 10, -3 <span class="add">(whole numbers)</span></li>
+<li>Float → 3.14, 2.0 <span class="add">(decimal numbers)</span></li>
+<li>Complex → <span class="add">2 + 3j</span></li>
+</ul>
+<h4>2. String</h4>
+<p><s>Used to store anything in Python</s> <span class="fix">Stores text, written inside quotes → "Sultan", 'hello'</span></p>
+<p class="fix"><b>Fix:</b> "25" in quotes is text, not a number. You can't do maths with it until you convert it.</p>
+<h4>3. Boolean</h4>
+<p>Gives the result <mark>True</mark> or <mark>False</mark> <span class="add">(capital T and F)</span></p>
+<div class="run"><span>5 &gt; 3</span><span>→ True</span></div>
+<p class="pg">page 2</p>
+</section>
+
+<section class="sheet" id="strings">
+<div class="head"><span>DATE: <b>28/11/26</b></span><span>DAY: <b>Saturday</b></span></div>
+<h2>How strings work</h2>
+<p>A string is a sequence of characters. Every character sits at its own position, called an <mark>index</mark>.</p>
+<p>String takes more space than other data types. <span class="add">More precisely: a string's memory grows with its length, since every character takes space.</span></p>
+
+<h3>String indexing</h3>
+<pre class="code">name = "SULTAN"</pre>
+<div class="idx">
+<span>letter</span><span class="lt">S</span><span class="lt">U</span><span class="lt">L</span><span class="lt">T</span><span class="lt">A</span><span class="lt">N</span>
+<span>positive</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+<span>negative</span><span class="ng">-6</span><span class="ng">-5</span><span class="ng">-4</span><span class="ng">-3</span><span class="ng">-2</span><span class="ng">-1</span>
+</div>
+<ul>
+<li><b>Positive indexing</b> starts at 0 from the left</li>
+<li><b>Negative indexing</b> starts at -1 from the right</li>
+</ul>
+<div class="run">
+<span>name[0]</span><span>→ 'S'</span>
+<span>name[3]</span><span>→ 'T'</span>
+<span>name[-1]</span><span>→ 'N'</span>
+<span>name[-6]</span><span>→ 'S'</span>
+</div>
+
+<h3>String slicing</h3>
+<p>Cutting out (separating) a part of a string is called <mark>string slicing</mark>.</p>
+<p style="color:var(--dark);font-weight:700;font-size:22px">[ start : stop : step ]</p>
+<ul>
+<li>start → where to begin <span class="add">(included)</span></li>
+<li>stop → where to end <span class="fix">(NOT included)</span></li>
+<li>step → how many to jump <span class="add">(default is 1)</span></li>
+</ul>
+<div class="run">
+<span>name[0:3]</span><span>→ 'SUL'</span>
+<span>name[2:]</span><span>→ 'LTAN'</span>
+<span>name[:4]</span><span>→ 'SULT'</span>
+<span>name[::2]</span><span>→ 'SLA'</span>
+<span>name[::-1]</span><span>→ 'NATLUS' (reversed)</span>
+</div>
+<p class="add">+ name[0:3] stops before index 3, so 'T' is not included.</p>
+<p class="pg">page 3</p>
+</section>
+
+<section class="sheet" id="conversion">
+<div class="head"><span>DATE: <b>28/11/26</b></span><span>DAY: <b>Saturday</b></span></div>
+<h2>Type conversion</h2>
+<div class="cmp">
+<div class="th">Implicit</div><div class="th">Explicit</div>
+<div>Python automatically converts data from one type to another</div><div>We convert it ourselves using int(), float(), bool(), str()</div>
+<div class="add">5 + 2.5 → 7.5 (int becomes float)</div><div class="add">int("25") → 25</div>
+</div>
+<p class="fix"><b>Fix:</b> the function is <b>bool()</b>, not boolean().</p>
+<div class="run">
+<span>int("25")</span><span>→ 25</span>
+<span>float(5)</span><span>→ 5.0</span>
+<span>str(10)</span><span>→ "10"</span>
+<span>bool(0)</span><span>→ False</span>
+<span class="add">int("hello")</span><span class="add">→ error (ValueError)</span>
+</div>
+
+<h3>Falsy values in Python</h3>
+<p>These values count as <mark>False</mark>:</p>
+<ul>
+<li>0 → zero</li>
+<li>False</li>
+<li>"" → empty string</li>
+<li>[ ] → empty list</li>
+<li>( ) → empty tuple</li>
+<li>{ } → empty dictionary</li>
+<li class="add">None, 0.0 and set() (empty set)</li>
+</ul>
+<p class="add">+ Everything else is truthy:</p>
+<div class="run">
+<span>bool("hi")</span><span>→ True</span>
+<span>bool([1, 2])</span><span>→ True</span>
+<span>bool(" ")</span><span>→ True (a space is not empty)</span>
+</div>
+<p class="pg">page 4</p>
+</section>
+
+<section class="sheet" id="io">
+<div class="head"><span>DATE: <b>28/11/26</b></span><span>DAY: <b>Saturday</b></span></div>
+<h2>Input and output</h2>
+<ul>
+<li>print() → shows output</li>
+<li class="add">input() → takes input from the user</li>
+</ul>
+<p class="add">+ input() always gives back a string, so convert it before doing maths:</p>
+<pre class="code">age = int(input("Enter your age: "))
+print(age + 1)</pre>
+
+<h3>Formatted string (f-string)</h3>
+<p>Put <b>f</b> before the quotes and put variables inside <b>{ }</b></p>
+<pre class="code">name = "Sultan"
+print(f"My name is {name}")</pre>
+<div class="run"><span>output</span><span>→ My name is Sultan</span></div>
+<p class="fix"><b>Fix:</b> f"My name is Sultan" runs, but the f only does something when a variable goes inside { }.</p>
+
+<h3>Raw string</h3>
+<p>Put <b>r</b> before the quotes → the backslash \ is treated as a normal character <span class="add">(no escape codes like \n)</span></p>
+<div class="run">
+<span>print("C:\new")</span><span>→ C: and "ew" on a new line, because \n means new line</span>
+<span>print(r"C:\new")</span><span>→ C:\new</span>
+</div>
+<p class="add">+ Useful for Windows file paths.</p>
+<p class="pg">page 5</p>
+</section>
+
+</main>
+</body>
+</html>
