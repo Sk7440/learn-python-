@@ -28,3 +28,22 @@
 #   else:
     # print("number is not palindrome ")
 
+# random number guessing game 
+import random
+number = random.randint(1, 10)
+tries=0
+while True:
+    guess = int(input("guess the number between 1 to 10:"))
+    if guess == number:
+        tries+=1
+        print(f"you guessed it right in {tries} tries")
+        break
+    elif number < guess:
+        tries+=1
+        print("your guess is high go lower")
+    elif number > guess:
+        tries+=1
+        print("your guess is low go higher")
+    else:
+        tries+=1
+        print("try again")
