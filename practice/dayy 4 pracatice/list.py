@@ -48,3 +48,15 @@ for i in l:
         sec_largest=i
 
 print(sec_largest,largest)
+
+
+l=[22,433,23,23,55,22,2233,1,2,3,4,5,3,2,4,2,]
+
+for i in range (len(a)-1):
+    if a[i] < a[i+1]:
+        continue
+    else:
+        print("your list is not sorted")
+        break
+else:
+    print("your list is not ordered")
